@@ -75,13 +75,14 @@ export default function CompaniesDirectoryPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-8">
       <div className="max-w-7xl mx-auto space-y-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-semibold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 text-xs font-mono mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               Torn API v2 Discovery Directory
             </div>
-            <h1 className="text-3xl font-black text-white">Torn Company Directory</h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <h1 className="text-3xl font-black text-white uppercase">Torn Company Directory</h1>
+            <p className="text-sm text-zinc-400 mt-1">
               Browse discovered and director-verified companies across Torn City.
             </p>
           </div>
@@ -90,7 +91,7 @@ export default function CompaniesDirectoryPage() {
             <select
               value={starFilter}
               onChange={(e) => setStarFilter(e.target.value)}
-              className="h-10 px-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+              className="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600"
             >
               <option value="ALL">All Star Ratings</option>
               <option value="10">10 Stars ★★★★★</option>
@@ -100,7 +101,7 @@ export default function CompaniesDirectoryPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 px-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+              className="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600"
             >
               <option value="ALL">All Opportunities</option>
               <option value="OPEN">Open Positions Detected</option>
@@ -109,7 +110,7 @@ export default function CompaniesDirectoryPage() {
 
             <a
               href="/"
-              className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300"
+              className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors"
             >
               ← Back to Home
             </a>
@@ -120,16 +121,16 @@ export default function CompaniesDirectoryPage() {
           {filtered.map((c) => (
             <div
               key={c.id}
-              className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all space-y-4"
+              className="p-6 rounded-2xl bg-[#121316] border border-[#222328] hover:border-zinc-600 transition-all space-y-4"
             >
               <div className="flex items-center justify-between">
                 <span
                   className={`px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider ${
                     c.statusType === 'verified'
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                      ? 'bg-zinc-800 text-zinc-200 border border-zinc-700'
                       : c.statusType === 'discovered'
-                      ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
-                      : 'bg-slate-800 text-slate-400 border border-slate-700'
+                      ? 'bg-zinc-900 text-zinc-400 border border-zinc-800'
+                      : 'bg-zinc-900 text-zinc-600 border border-zinc-800'
                   }`}
                 >
                   {c.status}
@@ -140,7 +141,7 @@ export default function CompaniesDirectoryPage() {
               <div>
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
                   {c.name}
-                  <span className="text-xs px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-normal">
+                  <span className="text-xs px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700 font-mono">
                     {'★'.repeat(c.stars)}
                   </span>
                 </h3>
@@ -178,7 +179,7 @@ export default function CompaniesDirectoryPage() {
                     Torn Page ↗
                   </a>
                   {c.vacancies > 0 && (
-                    <button className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm shadow-amber-500/20">
+                    <button className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-sm transition-colors">
                       Apply / Claim
                     </button>
                   )}

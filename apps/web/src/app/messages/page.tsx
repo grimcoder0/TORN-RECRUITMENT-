@@ -71,18 +71,18 @@ export default function MessagesPage() {
               onClick={() => setActiveConversation('conv-1')}
               className={`p-3 rounded-xl border cursor-pointer transition-all ${
                 activeConversation === 'conv-1'
-                  ? 'bg-amber-500/10 border-amber-500/40'
-                  : 'bg-slate-950 border-slate-800/80 hover:border-slate-700'
+                  ? 'bg-zinc-800 border-zinc-700'
+                  : 'bg-zinc-950 border-zinc-900 hover:border-zinc-800'
               }`}
             >
               <div className="flex justify-between items-center">
                 <span className="font-bold text-white text-xs">ShadowBroker [2841920]</span>
-                <span className="text-[10px] text-amber-400 font-semibold">11:35 AM</span>
+                <span className="text-[10px] text-zinc-400 font-mono font-semibold">11:35 AM</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1 truncate">
+              <p className="text-[11px] text-zinc-400 mt-1 truncate">
                 Director • Apex Petroleum Corp (10★ Oil Rig)
               </p>
-              <p className="text-xs text-slate-300 mt-1 truncate">
+              <p className="text-xs text-zinc-300 mt-1 truncate">
                 Perfect. We have a spot opening today after...
               </p>
             </div>
@@ -91,36 +91,36 @@ export default function MessagesPage() {
               onClick={() => setActiveConversation('conv-2')}
               className={`p-3 rounded-xl border cursor-pointer transition-all ${
                 activeConversation === 'conv-2'
-                  ? 'bg-amber-500/10 border-amber-500/40'
-                  : 'bg-slate-950 border-slate-800/80 hover:border-slate-700'
+                  ? 'bg-zinc-800 border-zinc-700'
+                  : 'bg-zinc-950 border-zinc-900 hover:border-zinc-800'
               }`}
             >
               <div className="flex justify-between items-center">
                 <span className="font-bold text-white text-xs">FireBrand [840192]</span>
-                <span className="text-[10px] text-slate-500">Yesterday</span>
+                <span className="text-[10px] text-zinc-500 font-mono">Yesterday</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1 truncate">
+              <p className="text-[11px] text-zinc-400 mt-1 truncate">
                 Seller • Phoenix Resurgence Faction Listing
               </p>
-              <p className="text-xs text-slate-300 mt-1 truncate">
+              <p className="text-xs text-zinc-300 mt-1 truncate">
                 Offer received for $1.1B. Can we counter at $1.15B?
               </p>
             </div>
           </div>
 
           {/* Chat Window */}
-          <div className="md:col-span-2 bg-slate-900/60 border border-slate-800 rounded-2xl flex flex-col justify-between overflow-hidden">
+          <div className="md:col-span-2 bg-[#121316] border border-[#222328] rounded-2xl flex flex-col justify-between overflow-hidden">
             {/* Header */}
-            <div className="p-4 border-b border-slate-800 bg-slate-900/80 flex items-center justify-between">
+            <div className="p-4 border-b border-zinc-800 bg-[#0c0d10] flex items-center justify-between">
               <div>
                 <h4 className="font-bold text-sm text-white">ShadowBroker [2841920]</h4>
-                <p className="text-xs text-amber-400">Director of Apex Petroleum Corp • Verified</p>
+                <p className="text-xs text-zinc-400">Director of Apex Petroleum Corp • Verified</p>
               </div>
               <a
                 href="https://www.torn.com/profiles.php?XID=2841920"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-300"
+                className="px-3 py-1 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors"
               >
                 Torn Profile ↗
               </a>
@@ -134,14 +134,14 @@ export default function MessagesPage() {
                   className={`flex flex-col ${m.senderType === 'you' ? 'items-end' : 'items-start'}`}
                 >
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-bold text-slate-400">{m.sender}</span>
-                    <span className="text-[10px] text-slate-500">{m.time}</span>
+                    <span className="text-[11px] font-bold text-zinc-400">{m.sender}</span>
+                    <span className="text-[10px] text-zinc-500 font-mono">{m.time}</span>
                   </div>
                   <div
                     className={`p-3 rounded-2xl max-w-md text-xs leading-relaxed ${
                       m.senderType === 'you'
-                        ? 'bg-amber-500 text-slate-950 font-medium'
-                        : 'bg-slate-950 border border-slate-800 text-slate-200'
+                        ? 'bg-zinc-200 text-zinc-950 font-medium shadow-sm'
+                        : 'bg-[#090a0c] border border-zinc-800 text-zinc-200'
                     }`}
                   >
                     {m.text}
@@ -151,17 +151,17 @@ export default function MessagesPage() {
             </div>
 
             {/* Input Bar */}
-            <form onSubmit={handleSendMessage} className="p-3 border-t border-slate-800 bg-slate-950 flex gap-2">
+            <form onSubmit={handleSendMessage} className="p-3 border-t border-zinc-800 bg-[#090a0c] flex gap-2">
               <input
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Type your message to the director..."
-                className="flex-1 h-11 px-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                className="flex-1 h-11 px-4 rounded-xl bg-[#121316] border border-zinc-800 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
               />
               <button
                 type="submit"
-                className="px-5 h-11 rounded-xl font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs shadow-md shadow-amber-500/20"
+                className="px-5 h-11 rounded-xl font-bold bg-zinc-200 hover:bg-white text-zinc-950 text-xs shadow-sm transition-colors uppercase tracking-wider cursor-pointer"
               >
                 Send
               </button>

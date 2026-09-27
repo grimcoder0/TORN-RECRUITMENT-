@@ -97,39 +97,40 @@ export default function MarketplacePage() {
     <div className="min-h-screen bg-slate-950 text-slate-100 p-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-semibold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 text-xs font-mono mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               Verified Organization Marketplace
             </div>
-            <h1 className="text-3xl font-black text-white">Torn Organization Marketplace</h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <h1 className="text-3xl font-black text-white uppercase">Torn Organization Marketplace</h1>
+            <p className="text-sm text-zinc-400 mt-1">
               Buy and sell verified Torn companies and factions with transparent price history and offer negotiation.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex rounded-xl bg-slate-900 border border-slate-800 p-1">
+            <div className="flex rounded-xl bg-zinc-900 border border-zinc-800 p-1">
               <button
                 onClick={() => setFilterType('ALL')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                  filterType === 'ALL' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  filterType === 'ALL' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 All
               </button>
               <button
                 onClick={() => setFilterType('COMPANY')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                  filterType === 'COMPANY' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  filterType === 'COMPANY' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 Companies For Sale
               </button>
               <button
                 onClick={() => setFilterType('FACTION')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                  filterType === 'FACTION' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  filterType === 'FACTION' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 Factions For Sale
@@ -138,7 +139,7 @@ export default function MarketplacePage() {
 
             <a
               href="/"
-              className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300"
+              className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors"
             >
               ← Home
             </a>
@@ -146,27 +147,30 @@ export default function MarketplacePage() {
         </div>
 
         {/* Non-Custodial Safety Banner (Section 22 of Master Spec) */}
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-1">
-          <p className="font-bold flex items-center gap-2">
-            <span>🛡️</span> Non-Custodial & Verification Protocol (Section 22)
+        <div className="p-4 rounded-2xl bg-[#121316] border border-[#222328] text-zinc-300 text-xs space-y-1">
+          <p className="font-bold flex items-center gap-2 text-zinc-100">
+            <svg className="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Non-Custodial & Verification Protocol (Section 22)
           </p>
-          <p className="text-slate-400">
+          <p className="text-zinc-400">
             This platform does not hold or custody in-game Torn money or execute ownership transfers. All sellers must verify company directorship or faction leadership through official Torn API v2 before listing. Transactions are completed directly between players in Torn.
           </p>
         </div>
 
         {/* Active Offers tracker */}
         {submittedOffers.length > 0 && (
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400">Your Active Offers</h3>
+          <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-200">Your Active Offers</h3>
             <div className="space-y-2">
               {submittedOffers.map((off, idx) => (
-                <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-xs">
+                <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs">
                   <div>
                     <span className="font-bold text-white">{off.title}</span>
-                    <span className="text-slate-400 ml-2">Offered: ${off.amount.toLocaleString()}</span>
+                    <span className="text-zinc-400 ml-2">Offered: ${off.amount.toLocaleString()}</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">
+                  <span className="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-200 border border-zinc-700 font-semibold font-mono text-[10px]">
                     {off.status}
                   </span>
                 </div>
@@ -180,52 +184,52 @@ export default function MarketplacePage() {
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all space-y-4 flex flex-col justify-between"
+              className="p-6 rounded-2xl bg-[#121316] border border-[#222328] hover:border-zinc-700 transition-all space-y-4 flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-zinc-800 text-zinc-200 border border-zinc-700">
                     {item.verified ? 'OWNER / DIRECTOR VERIFIED' : 'UNVERIFIED'}
                   </span>
-                  <span className="text-xs text-slate-400">{item.offersCount} Active Offers</span>
+                  <span className="text-xs text-zinc-400">{item.offersCount} Active Offers</span>
                 </div>
 
                 <div>
                   <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                  <p className="text-xs text-amber-400 font-semibold mt-0.5">
+                  <p className="text-xs text-zinc-300 font-semibold mt-0.5">
                     {item.name} • {item.ratingOrRespect}
                   </p>
-                  <p className="text-xs text-slate-400 mt-1">Verified Seller: {item.seller}</p>
+                  <p className="text-xs text-zinc-400 mt-1">Verified Seller: {item.seller}</p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-2 text-xs">
+                <div className="p-3.5 rounded-xl bg-[#090a0c] border border-[#1f2026] space-y-2 text-xs">
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-400">Asking Price:</span>
+                    <span className="text-zinc-400">Asking Price:</span>
                     <div className="text-right">
-                      <span className="text-base font-black text-white">${item.askingPrice.toLocaleString()}</span>
+                      <span className="text-base font-black text-white font-mono">${item.askingPrice.toLocaleString()}</span>
                       {item.originalPrice > item.askingPrice && (
-                        <span className="text-xs text-rose-400 line-through ml-2">
+                        <span className="text-xs text-rose-400 line-through ml-2 font-mono">
                           ${item.originalPrice.toLocaleString()}
                         </span>
                       )}
                     </div>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Inventory/Roster:</span>
-                    <span className="text-slate-200">{item.membersOrEmployees}</span>
+                    <span className="text-zinc-400">Inventory/Roster:</span>
+                    <span className="text-zinc-200">{item.membersOrEmployees}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Perks & Assets:</span>
-                    <span className="text-emerald-400 font-medium">{item.perksOrSpecials}</span>
+                    <span className="text-zinc-400">Perks & Assets:</span>
+                    <span className="text-zinc-300 font-medium">{item.perksOrSpecials}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-slate-800/80">
-                <span className="text-xs text-slate-500">Price History: 1 Reduction Recorded</span>
+              <div className="flex items-center justify-between pt-4 border-t border-zinc-800">
+                <span className="text-xs text-zinc-500 font-mono">Price History: 1 Reduction Recorded</span>
                 <button
                   onClick={() => setSelectedListing(item)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-sm transition-colors cursor-pointer"
                 >
                   Make an Offer →
                 </button>
@@ -238,38 +242,40 @@ export default function MarketplacePage() {
       {/* Offer Negotiation Modal */}
       {selectedListing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+          <div className="bg-[#121316] border border-[#222328] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setSelectedListing(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold"
+              className="absolute top-4 right-4 text-zinc-400 hover:text-white text-lg font-bold cursor-pointer"
             >
               ✕
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold text-lg">
-                💰
+              <div className="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-300">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white">Submit Marketplace Offer</h3>
-                <p className="text-xs text-slate-400">{selectedListing.title}</p>
+                <p className="text-xs text-zinc-400">{selectedListing.title}</p>
               </div>
             </div>
 
             <form onSubmit={handleMakeOffer} className="space-y-4">
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-1">
+              <div className="p-3 rounded-xl bg-[#090a0c] border border-[#1f2026] text-xs space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Asking Price:</span>
-                  <span className="font-bold text-white">${selectedListing.askingPrice.toLocaleString()}</span>
+                  <span className="text-zinc-400">Asking Price:</span>
+                  <span className="font-bold text-white font-mono">${selectedListing.askingPrice.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Seller:</span>
-                  <span className="text-slate-200">{selectedListing.seller}</span>
+                  <span className="text-zinc-400">Seller:</span>
+                  <span className="text-zinc-200">{selectedListing.seller}</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
                   Your Offer Amount (USD / In-Game Equivalent)
                 </label>
                 <input
@@ -277,20 +283,20 @@ export default function MarketplacePage() {
                   step="10000000"
                   value={offerAmount}
                   onChange={(e) => setOfferAmount(Number(e.target.value))}
-                  className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-amber-500 text-sm font-mono"
+                  className="w-full h-11 px-3.5 rounded-xl bg-[#090a0c] border border-zinc-800 text-zinc-100 focus:outline-none focus:border-zinc-500 text-sm font-mono"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
                   Message to Seller / Terms
                 </label>
                 <textarea
                   value={offerMessage}
                   onChange={(e) => setOfferMessage(e.target.value)}
                   placeholder="e.g. Ready to transfer funds immediately; please confirm armory inventory..."
-                  className="w-full h-20 p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 text-xs"
+                  className="w-full h-20 p-3 rounded-xl bg-[#090a0c] border border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500 text-xs"
                 />
               </div>
 
@@ -298,13 +304,13 @@ export default function MarketplacePage() {
                 <button
                   type="button"
                   onClick={() => setSelectedListing(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-sm transition-colors cursor-pointer uppercase tracking-wider"
                 >
                   Send Offer to Seller
                 </button>

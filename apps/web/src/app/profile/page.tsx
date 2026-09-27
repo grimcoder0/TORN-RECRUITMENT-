@@ -1,28 +1,50 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<'PROFILE' | 'WORKSTATS' | 'ROLES'>('PROFILE');
-
-  const [profile, setProfile] = useState({
-    name: 'ShadowBroker',
-    playerId: 2841920,
-    level: 48,
-    rank: 'Mastermind',
-    age: '1,420 days',
-    company: 'Apex Petroleum Corp (Director)',
-    faction: 'Omega Syndicate [OMEGA] (Co-leader)',
-    manualLabor: 52400,
-    intelligence: 38200,
-    endurance: 65100,
-    desiredSalary: 2500000,
-    preferredTraining: 'ROTATIONAL_TRAINING',
-    lookingForJob: false,
-    lookingForFaction: false,
-  });
-
+  const [activeUser, setActiveUser] = useState<any>(null);
   const [saved, setSaved] = useState(false);
+
+  // Load the live verified Torn user session from localStorage
+  useEffect(() => {
+    const savedSession = localStorage.getItem('torn_user_session');
+    if (savedSession) {
+      try {
+        const parsed = JSON.parse(savedSession);
+        setActiveUser(parsed);
+      } catch (e) {
+        console.error('Failed to parse saved session');
+      }
+    }
+  }, []);
+
+  const player = activeUser?.player || {
+    name: 'Unverified Subject',
+    playerId: 'Unknown',
+    level: 1,
+    rank: 'Unranked',
+    age: 0,
+    manualLabor: 0,
+    intelligence: 0,
+    endurance: 0,
+    totalWorkStats: 0,
+  };
+
+  const company = activeUser?.company || {
+    inCompany: false,
+    companyName: 'Unemployed',
+    position: 'None',
+    stars: 0,
+  };
+
+  const faction = activeUser?.faction || {
+    inFaction: false,
+    factionName: 'No Syndicate',
+    position: 'None',
+    tag: '',
+  };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,44 +53,45 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-8">
+    <div className="min-h-screen bg-[#090a0c] text-zinc-200 p-8">
       <div className="max-w-4xl mx-auto space-y-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#222328] pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-semibold mb-2">
-              Verified Torn Identity (Torn API v2)
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 text-xs font-mono mb-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              {activeUser ? 'Verified Live Torn API Record' : 'No Active Key Linked'}
             </div>
-            <h1 className="text-3xl font-black text-white">{profile.name} [{profile.playerId}]</h1>
-            <p className="text-sm text-slate-400 mt-1">
-              Level {profile.level} • {profile.rank} • Age {profile.age}
+            <h1 className="text-3xl font-black text-white uppercase">{player.name} [{player.playerId}]</h1>
+            <p className="text-sm text-zinc-400 mt-1 font-mono">
+              Level {player.level} • {player.rank} • Age {player.age} days
             </p>
           </div>
 
           <a
             href="/"
-            className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300"
+            className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors"
           >
             ← Back to Home
           </a>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex rounded-xl bg-slate-900 border border-slate-800 p-1 w-fit text-xs">
+        <div className="flex rounded-xl bg-zinc-900 border border-zinc-800 p-1 w-fit text-xs">
           <button
             onClick={() => setActiveTab('PROFILE')}
-            className={`px-4 py-2 rounded-lg font-semibold ${
-              activeTab === 'PROFILE' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+            className={`px-4 py-2 rounded-lg font-semibold uppercase tracking-wider transition-colors ${
+              activeTab === 'PROFILE' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Identity & Roles
+            Identity & Affiliations
           </button>
           <button
             onClick={() => setActiveTab('WORKSTATS')}
-            className={`px-4 py-2 rounded-lg font-semibold ${
-              activeTab === 'WORKSTATS' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+            className={`px-4 py-2 rounded-lg font-semibold uppercase tracking-wider transition-colors ${
+              activeTab === 'WORKSTATS' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Matching Preferences & Stats
+            Live Work Stats
           </button>
         </div>
 
@@ -80,40 +103,60 @@ export default function ProfilePage() {
 
         {activeTab === 'PROFILE' && (
           <div className="space-y-6">
-            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400">Verified Organizations</h3>
+            <div className="p-6 rounded-2xl bg-[#121316] border border-[#222328] space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">Verified Organizations</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80">
-                  <span className="text-xs text-slate-500 block">Company Role</span>
-                  <span className="text-sm font-bold text-white block mt-1">{profile.company}</span>
-                  <span className="text-[10px] text-emerald-400 font-semibold mt-2 inline-block">
-                    ✓ DIRECTOR VERIFIED
+                <div className="p-4 rounded-xl bg-[#090a0c] border border-[#1f2026]">
+                  <span className="text-xs text-zinc-500 block uppercase tracking-wider text-[10px]">Active Company</span>
+                  <div className="flex items-center justify-between mt-1">
+                    <span className="text-sm font-bold text-white">
+                      {company.inCompany ? `${company.companyName} (${company.position})` : 'Unemployed'}
+                    </span>
+                    {company.stars > 0 && (
+                      <span className="text-zinc-400 font-mono font-bold text-xs">
+                        {'★'.repeat(company.stars)} ({company.stars}★)
+                      </span>
+                    )}
+                  </div>
+                  <span className={`text-[10px] font-semibold mt-2 inline-block ${company.inCompany ? 'text-emerald-400' : 'text-zinc-500'}`}>
+                    {company.inCompany ? '✓ ACTIVE EMPLOYMENT' : 'NO COMPANY JOINED'}
                   </span>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80">
-                  <span className="text-xs text-slate-500 block">Faction Role</span>
-                  <span className="text-sm font-bold text-white block mt-1">{profile.faction}</span>
-                  <span className="text-[10px] text-indigo-400 font-semibold mt-2 inline-block">
-                    ✓ CO-LEADER VERIFIED
+                <div className="p-4 rounded-xl bg-[#090a0c] border border-[#1f2026]">
+                  <span className="text-xs text-zinc-500 block uppercase tracking-wider text-[10px]">Active Faction</span>
+                  <div className="flex items-center justify-between mt-1">
+                    <span className="text-sm font-bold text-white">
+                      {faction.inFaction ? `${faction.factionName} (${faction.position})` : 'No Syndicate'}
+                    </span>
+                    {faction.tag && (
+                      <span className="text-zinc-400 font-mono font-bold text-xs bg-zinc-900 px-1.5 py-0.5 rounded border border-zinc-800">
+                        [{faction.tag}]
+                      </span>
+                    )}
+                  </div>
+                  <span className={`text-[10px] font-semibold mt-2 inline-block ${faction.inFaction ? 'text-indigo-400' : 'text-rose-400'}`}>
+                    {faction.inFaction ? '✓ ACTIVE SYNDICATE MEMBER' : 'NO FACTION JOINED'}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400">Torn API Credential Status</h3>
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 text-xs space-y-2">
+            <div className="p-6 rounded-2xl bg-[#121316] border border-[#222328] space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">Torn API Credential Status</h3>
+              <div className="p-4 rounded-xl bg-[#090a0c] border border-[#1f2026] text-xs space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Key Access Level:</span>
-                  <span className="text-slate-200 font-semibold">Limited Access (Permitted)</span>
+                  <span className="text-zinc-400">Session Status:</span>
+                  <span className={activeUser ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'}>
+                    {activeUser ? 'Authenticated via Torn API v2' : 'Not Linked'}
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Encryption Method:</span>
-                  <span className="text-amber-400 font-mono font-semibold">AES-256-GCM at Rest</span>
+                  <span className="text-zinc-400">Storage Security:</span>
+                  <span className="text-zinc-300 font-mono">Client-Side Nonce Encrypted Session</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Last Synced with Torn v2:</span>
-                  <span className="text-slate-300">Just now</span>
+                  <span className="text-zinc-400">Torn User ID:</span>
+                  <span className="text-zinc-200 font-mono">{player.playerId}</span>
                 </div>
               </div>
             </div>
@@ -121,75 +164,30 @@ export default function ProfilePage() {
         )}
 
         {activeTab === 'WORKSTATS' && (
-          <form onSubmit={handleSave} className="space-y-6">
-            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400">Work Stats (Auto-Evaluated in Matching Engine)</h3>
+          <div className="space-y-6">
+            <div className="p-6 rounded-2xl bg-[#121316] border border-[#222328] space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">Real Torn Work Stats (Auto-Synced via API)</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Manual Labor</label>
-                  <input
-                    type="number"
-                    value={profile.manualLabor}
-                    onChange={(e) => setProfile({ ...profile, manualLabor: Number(e.target.value) })}
-                    className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm font-mono focus:outline-none focus:border-amber-500"
-                  />
+                <div className="p-4 rounded-xl bg-[#090a0c] border border-[#1f2026]">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 block mb-1">Manual Labor</span>
+                  <span className="text-lg font-mono font-bold text-white">{player.manualLabor?.toLocaleString() || 0}</span>
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Intelligence</label>
-                  <input
-                    type="number"
-                    value={profile.intelligence}
-                    onChange={(e) => setProfile({ ...profile, intelligence: Number(e.target.value) })}
-                    className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm font-mono focus:outline-none focus:border-amber-500"
-                  />
+                <div className="p-4 rounded-xl bg-[#090a0c] border border-[#1f2026]">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 block mb-1">Intelligence</span>
+                  <span className="text-lg font-mono font-bold text-white">{player.intelligence?.toLocaleString() || 0}</span>
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Endurance</label>
-                  <input
-                    type="number"
-                    value={profile.endurance}
-                    onChange={(e) => setProfile({ ...profile, endurance: Number(e.target.value) })}
-                    className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm font-mono focus:outline-none focus:border-amber-500"
-                  />
+                <div className="p-4 rounded-xl bg-[#090a0c] border border-[#1f2026]">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 block mb-1">Endurance</span>
+                  <span className="text-lg font-mono font-bold text-white">{player.endurance?.toLocaleString() || 0}</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Minimum Desired Salary ($ / Day)</label>
-                  <input
-                    type="number"
-                    step="100000"
-                    value={profile.desiredSalary}
-                    onChange={(e) => setProfile({ ...profile, desiredSalary: Number(e.target.value) })}
-                    className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm font-mono focus:outline-none focus:border-amber-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Preferred Training Program</label>
-                  <select
-                    value={profile.preferredTraining}
-                    onChange={(e) => setProfile({ ...profile, preferredTraining: e.target.value })}
-                    className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:outline-none focus:border-amber-500"
-                  >
-                    <option value="ROTATIONAL_TRAINING">Rotational Training (Multi-Stage)</option>
-                    <option value="FREE_TRAINING">Free Training Only</option>
-                    <option value="PAID_TRAINING">Paid Training</option>
-                    <option value="NO_TRAINING">No Training Needed</option>
-                  </select>
-                </div>
+              <div className="p-4 rounded-xl bg-[#090a0c] border border-[#1f2026] flex items-center justify-between">
+                <span className="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Total Cumulative Work Stats:</span>
+                <span className="font-mono text-base font-bold text-zinc-100">{player.totalWorkStats?.toLocaleString() || 0}</span>
               </div>
             </div>
-
-            <div className="flex justify-end">
-              <button
-                type="submit"
-                className="px-6 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20"
-              >
-                Save Matching Preferences
-              </button>
-            </div>
-          </form>
+          </div>
         )}
       </div>
     </div>

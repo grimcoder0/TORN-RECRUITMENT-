@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { LinkAccountModal } from '@/components/LinkAccountModal';
 import { MatchModal } from '@/components/MatchModal';
 
@@ -9,6 +10,28 @@ export default function Home() {
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
   const [selectedJobForMatch, setSelectedJobForMatch] = useState<any>(null);
   const [activeUser, setActiveUser] = useState<any>(null);
+
+  // Restore authenticated session from localStorage so navigating never logs user out
+  useEffect(() => {
+    const saved = localStorage.getItem('torn_user_session');
+    if (saved) {
+      try {
+        setActiveUser(JSON.parse(saved));
+      } catch (e) {
+        console.error('Failed to parse saved session');
+      }
+    }
+  }, []);
+
+  const handleVerified = (data: any) => {
+    setActiveUser(data);
+    localStorage.setItem('torn_user_session', JSON.stringify(data));
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('torn_user_session');
+    setActiveUser(null);
+  };
 
   // Live recruiting companies streaming from left
   const STREAMING_COMPANIES = [
@@ -30,25 +53,92 @@ export default function Home() {
   ];
 
   const POPULAR_CATEGORIES = [
-    { name: 'Oil Rig & Heavy Industry', icon: '⚡' },
-    { name: 'Adult Novelties & Erotica', icon: '🔥' },
-    { name: 'Sweet Shop & Consumables', icon: '🍬' },
-    { name: 'Logistics & Mining', icon: '🚚' },
-    { name: 'Property & Real Estate', icon: '🏢' },
-    { name: 'Fitness, Gyms & Health', icon: '💪' },
-    { name: 'Ranked Warring Factions', icon: '⚔️' },
-    { name: 'Reviving & Medical Factions', icon: '💉' },
-    { name: 'Chain & Training Factions', icon: '🔗' },
+    {
+      name: 'Oil Rig & Heavy Industry',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Adult Novelties & Erotica',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          {/* Female silhouette / hourglass curves */}
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 4c0 3 2 4.5 4 4.5s4-1.5 4-4.5M7 6c2 1 3 2.5 3 4.5-2 1.5-3 3-2 5.5 1 2.5 3 4 4 4s3-1.5 4-4c1-2.5 0-4-2-5.5 0-2 1-3.5 3-4.5M9.5 12h5M10 14.5h4" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Sweet Shop & Consumables',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          {/* Classic twisted-wrapper bonbon / candy */}
+          <circle cx="12" cy="12" r="5" strokeWidth={1.8} />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7.5 9.5L2 6v6l5.5-2.5M16.5 9.5L22 6v6l-5.5-2.5M10 10c1 1 3 1 4 0M10 14c1 1 3 1 4 0" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Logistics & Mining',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Property & Real Estate',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Fitness, Gyms & Health',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 5v14M18 5v14M3 8v8M21 8v8M6 12h12" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Ranked Warring Factions',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Reviving & Medical Factions',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M10 21v-4a2 2 0 012-2v0a2 2 0 012 2v4M12 7v4m-2-2h4" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Chain & Training Factions',
+      icon: (
+        <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+        </svg>
+      ),
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-amber-500 selection:text-black overflow-x-hidden">
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-zinc-300 selection:text-black overflow-x-hidden">
       {/* Top Utility Nav */}
       <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-8">
-            <a href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl overflow-hidden border border-slate-700 bg-black flex items-center justify-center shadow-lg shadow-amber-500/10 group-hover:border-amber-500/50 transition-all">
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="w-10 h-10 rounded-xl overflow-hidden border border-zinc-700 bg-black flex items-center justify-center shadow-lg group-hover:border-zinc-500 transition-all">
                 <Image
                   src="/logo.jpg"
                   alt="Torn Platform Logo"
@@ -59,32 +149,39 @@ export default function Home() {
               </div>
               <div className="flex flex-col">
                 <span className="font-extrabold text-lg tracking-tight text-white leading-none">
-                  TORN<span className="text-amber-400">HUB</span>
+                  TORN<span className="text-zinc-400">HUB</span>
                 </span>
-                <span className="text-[10px] text-slate-400 font-semibold tracking-wider uppercase mt-0.5">
-                  Recruitment & Market
+                <span className="text-[10px] text-zinc-500 font-semibold tracking-wider uppercase mt-0.5">
+                  Recruitment & Intelligence
                 </span>
               </div>
-            </a>
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-              <a href="/jobs" className="hover:text-amber-400 transition-colors">Find Jobs</a>
-              <a href="/factions" className="hover:text-amber-400 transition-colors">Factions</a>
-              <a href="/companies" className="hover:text-amber-400 transition-colors">Company Directory</a>
-              <a href="/marketplace" className="hover:text-amber-400 transition-colors">Marketplace</a>
-              <a href="/profile" className="hover:text-amber-400 transition-colors">My Profile</a>
+            </Link>
+            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+              <Link href="/jobs" className="hover:text-white transition-colors">Find Jobs</Link>
+              <Link href="/factions" className="hover:text-white transition-colors">Factions</Link>
+              <Link href="/companies" className="hover:text-white transition-colors">Company Directory</Link>
+              <Link href="/marketplace" className="hover:text-white transition-colors">Marketplace</Link>
+              <Link href="/profile" className="hover:text-white transition-colors">My Profile</Link>
             </nav>
           </div>
           <div className="flex items-center gap-3">
             {activeUser ? (
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/30 text-xs shadow-inner">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs shadow-inner">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="font-bold text-white">{activeUser.player.name}</span>
-                <span className="text-slate-400 font-mono">[{activeUser.player.playerId}]</span>
+                <span className="text-zinc-400 font-mono">[{activeUser.player.playerId}]</span>
+                <button
+                  onClick={handleLogout}
+                  title="Disconnect account"
+                  className="ml-1 text-zinc-500 hover:text-rose-400 font-bold transition-colors cursor-pointer"
+                >
+                  ✕
+                </button>
               </div>
             ) : (
               <button
                 onClick={() => setIsLinkModalOpen(true)}
-                className="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-md shadow-amber-500/20 transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl text-sm font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-md transition-all cursor-pointer"
               >
                 Link Torn Account
               </button>
@@ -93,46 +190,33 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero Section with Logo Watermark & Radial Glow */}
-      <section className="relative overflow-hidden pt-16 pb-20 border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(245,158,11,0.12),transparent_60%)] animate-pulse-glow" />
-        
-        {/* Soft Background City Silhouette/Logo Accent */}
-        <div className="absolute -top-10 right-1/2 translate-x-1/2 opacity-5 pointer-events-none w-[700px] h-[350px]">
-          <Image
-            src="/logo.jpg"
-            alt="City Backdrop"
-            width={700}
-            height={350}
-            className="object-cover rounded-3xl"
-          />
-        </div>
-
+      {/* Hero Section with Noir Atmosphere */}
+      <section className="relative overflow-hidden pt-16 pb-20 border-b border-zinc-800 bg-[#0c0d10]">
         <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-semibold mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Torn API v2 Live Discovery Stream
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 text-xs font-mono mb-6">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            Torn API v2 Live Intelligence Stream
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight uppercase">
             Live Torn Recruitment &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-200">
-              Organization Discovery
+            <span className="text-zinc-400">
+              Underworld Discovery
             </span>
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto">
-            Live vacancies streaming in real time. Link your Torn API key to authenticate, auto-match your actual stats, and discover opportunities across the city.
+          <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto">
+            Live vacancies streaming in real time. Link your Torn API key to authenticate, inspect live work stats, and discover open syndicates across the city.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <button
               onClick={() => setIsLinkModalOpen(true)}
-              className="px-6 py-3.5 rounded-xl font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition-all cursor-pointer"
+              className="px-6 py-3.5 rounded-xl font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-lg transition-all cursor-pointer uppercase tracking-wider text-xs"
             >
               {activeUser ? 'Torn Account Connected ✓' : 'Connect Your Torn Key Now'}
             </button>
             <a
               href="/companies/claim"
-              className="px-6 py-3.5 rounded-xl font-bold border border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-slate-200 transition-all"
+              className="px-6 py-3.5 rounded-xl font-bold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 transition-all uppercase tracking-wider text-xs"
             >
               Claim Company / Faction
             </a>
@@ -153,11 +237,11 @@ export default function Home() {
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
                   <span className="text-slate-500 block">Current Company</span>
                   <div className="mt-0.5">
-                    <span className={activeUser.company.inCompany ? 'text-amber-300 font-bold text-sm' : 'text-slate-400 font-medium text-sm'}>
+                    <span className={activeUser.company.inCompany ? 'text-zinc-200 font-bold text-sm' : 'text-slate-400 font-medium text-sm'}>
                       {activeUser.company.inCompany ? `${activeUser.company.companyName} (${activeUser.company.position})` : 'Unemployed'}
                     </span>
                     {activeUser.company.inCompany && activeUser.company.stars > 0 && (
-                      <span className="text-amber-400 ml-2 font-bold text-xs">
+                      <span className="text-zinc-400 ml-2 font-mono font-bold text-xs">
                         {'★'.repeat(activeUser.company.stars)} ({activeUser.company.stars} Stars)
                       </span>
                     )}
@@ -167,11 +251,11 @@ export default function Home() {
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
                   <span className="text-slate-500 block">Current Faction</span>
                   <div className="mt-0.5">
-                    <span className={activeUser.faction.inFaction ? 'text-indigo-300 font-bold text-sm' : 'text-rose-400 font-bold text-sm'}>
+                    <span className={activeUser.faction.inFaction ? 'text-zinc-200 font-bold text-sm' : 'text-rose-400 font-bold text-sm'}>
                       {activeUser.faction.inFaction ? `${activeUser.faction.factionName} (${activeUser.faction.position})` : 'No Faction Joined'}
                     </span>
                     {activeUser.faction.tag && (
-                      <span className="text-amber-400 font-mono ml-1.5 font-bold text-xs">
+                      <span className="text-zinc-400 font-mono ml-1.5 font-bold text-xs">
                         [{activeUser.faction.tag}]
                       </span>
                     )}
@@ -182,7 +266,7 @@ export default function Home() {
               {/* Suggestions */}
               {activeUser.suggestions && activeUser.suggestions.length > 0 && (
                 <div className="pt-2 border-t border-slate-800 space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block">
                     Actionable Recommendations for You
                   </span>
                   {activeUser.suggestions.map((sug: any, idx: number) => (
@@ -191,7 +275,7 @@ export default function Home() {
                         <p className="font-bold text-white">{sug.title}</p>
                         <p className="text-[11px] text-slate-400">{sug.description}</p>
                       </div>
-                      <a href={sug.link} className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap">
+                      <a href={sug.link} className="px-3.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-white text-zinc-950 font-bold text-xs whitespace-nowrap">
                         {sug.actionText} →
                       </a>
                     </div>
@@ -204,15 +288,15 @@ export default function Home() {
       </section>
 
       {/* COOL ANIMATION: Live Streaming Recruiting Companies (Left to Right) */}
-      <section className="py-6 border-b border-slate-800/80 bg-slate-950/80 overflow-hidden relative">
+      <section className="py-6 border-b border-zinc-800 bg-[#0c0d10] overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-4 mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-pulse" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
               Live Recruiting Companies Streaming In (Left →)
             </h3>
           </div>
-          <span className="text-[11px] text-slate-500">Hover to pause</span>
+          <span className="text-[11px] text-zinc-600 font-mono">Hover to pause</span>
         </div>
 
         <div className="relative w-full overflow-hidden mask-fade-edges">
@@ -220,24 +304,24 @@ export default function Home() {
             {[...STREAMING_COMPANIES, ...STREAMING_COMPANIES].map((comp, idx) => (
               <div
                 key={idx}
-                className="w-72 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-900 transition-all flex flex-col justify-between shrink-0 shadow-lg cursor-pointer"
+                className="w-72 p-4 rounded-xl bg-[#121316] border border-[#222328] hover:border-zinc-600 transition-all flex flex-col justify-between shrink-0 shadow-lg cursor-pointer"
                 onClick={() => setSelectedJobForMatch({ title: 'Available Position', companyName: comp.name })}
               >
                 <div className="flex items-center justify-between text-[10px] mb-2">
-                  <span className={`px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
-                    comp.verified ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                  <span className={`px-2 py-0.5 rounded font-bold uppercase tracking-wider ${
+                    comp.verified ? 'bg-zinc-800 text-zinc-200 border border-zinc-700' : 'bg-zinc-900 text-zinc-500 border border-zinc-800'
                   }`}>
-                    {comp.verified ? 'DIRECTOR VERIFIED' : 'TORN DISCOVERED'}
+                    {comp.verified ? 'DIRECTOR VERIFIED' : 'DISCOVERED'}
                   </span>
-                  <span className="text-emerald-400 font-bold">{comp.pay}</span>
+                  <span className="text-zinc-300 font-mono font-bold">{comp.pay}</span>
                 </div>
                 <div>
                   <h4 className="font-bold text-white text-sm truncate">{comp.name}</h4>
-                  <p className="text-xs text-slate-400 mt-0.5">{comp.type}</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">{comp.type}</p>
                 </div>
-                <div className="flex items-center justify-between text-xs mt-3 pt-2 border-t border-slate-800/80">
-                  <span className="text-amber-300 font-semibold">{comp.vacancies} Positions Open</span>
-                  <span className="text-xs text-slate-400 font-bold hover:text-white">Match Stats →</span>
+                <div className="flex items-center justify-between text-xs mt-3 pt-2 border-t border-[#222328]">
+                  <span className="text-zinc-400 font-mono font-semibold">{comp.vacancies} Positions Open</span>
+                  <span className="text-xs text-zinc-300 font-bold hover:text-white">Match Stats →</span>
                 </div>
               </div>
             ))}
@@ -246,15 +330,15 @@ export default function Home() {
       </section>
 
       {/* COOL ANIMATION: Live Streaming Recruiting Factions (Right to Left) */}
-      <section className="py-6 border-b border-slate-800/80 bg-slate-900/30 overflow-hidden relative">
+      <section className="py-6 border-b border-zinc-800 bg-[#090a0c] overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-4 mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-pulse" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
               Live Recruiting Factions Streaming In (← Right)
             </h3>
           </div>
-          <span className="text-[11px] text-slate-500">Hover to pause</span>
+          <span className="text-[11px] text-zinc-600 font-mono">Hover to pause</span>
         </div>
 
         <div className="relative w-full overflow-hidden mask-fade-edges">
@@ -262,22 +346,22 @@ export default function Home() {
             {[...STREAMING_FACTIONS, ...STREAMING_FACTIONS].map((fac, idx) => (
               <div
                 key={idx}
-                className="w-72 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-900 transition-all flex flex-col justify-between shrink-0 shadow-lg cursor-pointer"
+                className="w-72 p-4 rounded-xl bg-[#121316] border border-[#222328] hover:border-zinc-600 transition-all flex flex-col justify-between shrink-0 shadow-lg cursor-pointer"
                 onClick={() => setSelectedJobForMatch({ title: fac.focus, companyName: fac.name })}
               >
                 <div className="flex items-center justify-between text-[10px] mb-2">
-                  <span className="px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
-                    {fac.tag} • {fac.respect} RESPECT
+                  <span className="px-2 py-0.5 rounded font-mono font-bold uppercase tracking-wider bg-zinc-800 text-zinc-200 border border-zinc-700">
+                    [{fac.tag}] • {fac.respect} RESPECT
                   </span>
-                  <span className="text-amber-300 font-semibold">{fac.spots} Spots</span>
+                  <span className="text-zinc-400 font-mono font-semibold">{fac.spots} Spots</span>
                 </div>
                 <div>
                   <h4 className="font-bold text-white text-sm truncate">{fac.name}</h4>
-                  <p className="text-xs text-slate-400 mt-0.5 truncate">{fac.focus}</p>
+                  <p className="text-xs text-zinc-400 mt-0.5 truncate">{fac.focus}</p>
                 </div>
-                <div className="flex items-center justify-between text-xs mt-3 pt-2 border-t border-slate-800/80">
-                  <span className="text-slate-400">Ranked Warring</span>
-                  <span className="text-xs text-indigo-300 font-bold hover:text-white">View Faction →</span>
+                <div className="flex items-center justify-between text-xs mt-3 pt-2 border-t border-[#222328]">
+                  <span className="text-zinc-500">Ranked Warring</span>
+                  <span className="text-xs text-zinc-300 font-bold hover:text-white">View Faction →</span>
                 </div>
               </div>
             ))}
@@ -298,13 +382,13 @@ export default function Home() {
             <a
               key={idx}
               href={cat.name.includes('Faction') ? '/factions' : '/companies'}
-              className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-900 transition-all flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-amber-500/5"
+              className="p-5 rounded-xl bg-[#121316] border border-[#222328] hover:border-zinc-500 hover:bg-[#18191e] transition-all flex items-center justify-between cursor-pointer group shadow-sm"
             >
               <div className="flex items-center gap-4">
-                <span className="text-2xl">{cat.icon}</span>
-                <h4 className="font-bold text-slate-200 group-hover:text-white text-sm">{cat.name}</h4>
+                <span className="text-zinc-400 group-hover:text-zinc-200 transition-colors">{cat.icon}</span>
+                <h4 className="font-bold text-zinc-300 group-hover:text-white text-sm">{cat.name}</h4>
               </div>
-              <span className="text-slate-600 group-hover:text-amber-400 transition-colors">→</span>
+              <span className="text-zinc-600 group-hover:text-zinc-300 transition-colors">→</span>
             </a>
           ))}
         </div>
@@ -314,7 +398,7 @@ export default function Home() {
       <LinkAccountModal
         isOpen={isLinkModalOpen}
         onClose={() => setIsLinkModalOpen(false)}
-        onVerified={(data) => setActiveUser(data)}
+        onVerified={handleVerified}
       />
 
       {selectedJobForMatch && (

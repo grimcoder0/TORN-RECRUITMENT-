@@ -54,8 +54,10 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
         </button>
 
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold text-lg">
-            🔑
+          <div className="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-300">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+            </svg>
           </div>
           <div>
             <h3 className="text-lg font-bold text-white">Live Torn API Verification</h3>
@@ -65,8 +67,13 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
 
         {!verifiedData ? (
           <form onSubmit={handleVerify} className="space-y-4">
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 space-y-1">
-              <p className="font-semibold text-amber-300">🛡️ Zero Password & Direct Live Verification</p>
+            <div className="p-3.5 rounded-xl bg-slate-950 border border-zinc-800 text-xs text-slate-400 space-y-1">
+              <p className="font-semibold text-zinc-200 flex items-center gap-1.5">
+                <svg className="w-4 h-4 text-zinc-400 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                Zero Password & Direct Live Verification
+              </p>
               <p>
                 Enter your Torn API key. We query Torn in real time to fetch your actual level, work stats, current company, real stars, and faction status.
               </p>
@@ -83,7 +90,7 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="Enter your Torn API Key (Public or Limited)..."
                 required
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 text-sm font-mono"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-950 border border-zinc-800 text-slate-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500 text-sm font-mono"
               />
             </div>
 
@@ -97,14 +104,14 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-slate-300 cursor-pointer transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-md disabled:opacity-50 cursor-pointer transition-colors uppercase tracking-wider"
               >
                 {loading ? 'Querying Torn API v2...' : 'Authenticate Live'}
               </button>
@@ -135,13 +142,13 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Company Affiliation:</span>
                 <div className="text-right">
-                  <span className={verifiedData.company.inCompany ? 'text-amber-300 font-semibold' : 'text-slate-500'}>
+                  <span className={verifiedData.company.inCompany ? 'text-zinc-200 font-semibold' : 'text-slate-500'}>
                     {verifiedData.company.inCompany
                       ? `${verifiedData.company.companyName} (${verifiedData.company.position})`
                       : 'Unemployed'}
                   </span>
                   {verifiedData.company.inCompany && verifiedData.company.stars > 0 && (
-                    <span className="text-amber-400 ml-2 font-bold">
+                    <span className="text-zinc-400 font-mono ml-2 font-bold">
                       {'★'.repeat(verifiedData.company.stars)} ({verifiedData.company.stars} Stars)
                     </span>
                   )}
@@ -151,13 +158,13 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Faction Affiliation:</span>
                 <div className="text-right">
-                  <span className={verifiedData.faction.inFaction ? 'text-indigo-300 font-semibold' : 'text-rose-400 font-semibold'}>
+                  <span className={verifiedData.faction.inFaction ? 'text-zinc-200 font-semibold' : 'text-rose-400 font-semibold'}>
                     {verifiedData.faction.inFaction
                       ? `${verifiedData.faction.factionName} (${verifiedData.faction.position})`
                       : 'No Faction Joined'}
                   </span>
                   {verifiedData.faction.tag && (
-                    <span className="text-amber-400 font-mono ml-1.5 font-bold">
+                    <span className="text-zinc-400 font-mono ml-1.5 font-bold">
                       [{verifiedData.faction.tag}]
                     </span>
                   )}
@@ -168,13 +175,13 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
             {/* Live Suggestions based on Affiliation */}
             {verifiedData.suggestions && verifiedData.suggestions.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                   Recommended Next Steps
                 </h4>
                 {verifiedData.suggestions.map((sug: any, idx: number) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-slate-950 border border-amber-500/20 text-xs flex items-center justify-between gap-3"
+                    className="p-3 rounded-xl bg-slate-950 border border-zinc-800 text-xs flex items-center justify-between gap-3"
                   >
                     <div>
                       <p className="font-bold text-white">{sug.title}</p>
@@ -182,7 +189,7 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
                     </div>
                     <a
                       href={sug.link}
-                      className="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-[11px] whitespace-nowrap"
+                      className="px-3.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-white text-zinc-950 font-bold text-[11px] whitespace-nowrap transition-colors"
                     >
                       {sug.actionText} →
                     </a>
@@ -194,7 +201,7 @@ export function LinkAccountModal({ isOpen, onClose, onVerified }: LinkAccountMod
             <div className="flex justify-end pt-2">
               <button
                 onClick={onClose}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 cursor-pointer"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-md cursor-pointer transition-colors"
               >
                 Close & Continue
               </button>

@@ -95,35 +95,35 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex rounded-xl bg-slate-900 border border-slate-800 p-1 text-xs">
+            <div className="flex rounded-xl bg-zinc-900 border border-zinc-800 p-1 text-xs">
               <button
                 onClick={() => setActiveTab('OVERVIEW')}
-                className={`px-3 py-1.5 rounded-lg font-semibold ${
-                  activeTab === 'OVERVIEW' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg font-semibold uppercase tracking-wider transition-colors ${
+                  activeTab === 'OVERVIEW' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 Overview
               </button>
               <button
                 onClick={() => setActiveTab('MODERATION')}
-                className={`px-3 py-1.5 rounded-lg font-semibold ${
-                  activeTab === 'MODERATION' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg font-semibold uppercase tracking-wider transition-colors ${
+                  activeTab === 'MODERATION' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 Reports ({reports.length})
               </button>
               <button
                 onClick={() => setActiveTab('DISCOVERY')}
-                className={`px-3 py-1.5 rounded-lg font-semibold ${
-                  activeTab === 'DISCOVERY' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg font-semibold uppercase tracking-wider transition-colors ${
+                  activeTab === 'DISCOVERY' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 Discovery Jobs
               </button>
               <button
                 onClick={() => setActiveTab('AUDIT')}
-                className={`px-3 py-1.5 rounded-lg font-semibold ${
-                  activeTab === 'AUDIT' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg font-semibold uppercase tracking-wider transition-colors ${
+                  activeTab === 'AUDIT' ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 Audit Logs
@@ -132,7 +132,7 @@ export default function AdminDashboardPage() {
 
             <a
               href="/"
-              className="h-9 px-4 flex items-center rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300"
+              className="h-9 px-4 flex items-center rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors"
             >
               ← Platform Home
             </a>
@@ -141,33 +141,33 @@ export default function AdminDashboardPage() {
 
         {/* API Health Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-1">
-            <span className="text-xs text-slate-400 font-medium">Torn API v2 Gateway</span>
-            <div className="text-2xl font-black text-emerald-400 flex items-center gap-2">
+          <div className="p-5 rounded-2xl bg-[#121316] border border-[#222328] space-y-1">
+            <span className="text-xs text-zinc-400 font-medium">Torn API v2 Gateway</span>
+            <div className="text-2xl font-black text-emerald-400 flex items-center gap-2 font-mono">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
               Operational
             </div>
-            <p className="text-[11px] text-slate-500">Latency: 142ms • Rate Limit: 100/min</p>
+            <p className="text-[11px] text-zinc-500 font-mono">Latency: 142ms • Rate Limit: 100/min</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-1">
-            <span className="text-xs text-slate-400 font-medium">Token Bucket Quota</span>
-            <div className="text-2xl font-black text-white">
-              72 / 90 <span className="text-xs font-normal text-slate-400">safe max</span>
+          <div className="p-5 rounded-2xl bg-[#121316] border border-[#222328] space-y-1">
+            <span className="text-xs text-zinc-400 font-medium">Token Bucket Quota</span>
+            <div className="text-2xl font-black text-white font-mono">
+              72 / 90 <span className="text-xs font-normal text-zinc-400">safe max</span>
             </div>
-            <p className="text-[11px] text-slate-500">Zero rate-limit penalties logged</p>
+            <p className="text-[11px] text-zinc-500">Zero rate-limit penalties logged</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-1">
-            <span className="text-xs text-slate-400 font-medium">Auto-Discovered Vacancies</span>
-            <div className="text-2xl font-black text-amber-400">412 Positions</div>
-            <p className="text-[11px] text-slate-500">Fresh within last 15 minutes</p>
+          <div className="p-5 rounded-2xl bg-[#121316] border border-[#222328] space-y-1">
+            <span className="text-xs text-zinc-400 font-medium">Auto-Discovered Vacancies</span>
+            <div className="text-2xl font-black text-zinc-100 font-mono">412 Positions</div>
+            <p className="text-[11px] text-zinc-500">Fresh within last 15 minutes</p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-1">
-            <span className="text-xs text-slate-400 font-medium">Open Reports</span>
-            <div className="text-2xl font-black text-rose-400">2 Items</div>
-            <p className="text-[11px] text-slate-500">Triage response target: &lt; 2 hrs</p>
+          <div className="p-5 rounded-2xl bg-[#121316] border border-[#222328] space-y-1">
+            <span className="text-xs text-zinc-400 font-medium">Open Reports</span>
+            <div className="text-2xl font-black text-rose-400 font-mono">2 Items</div>
+            <p className="text-[11px] text-zinc-500">Triage response target: &lt; 2 hrs</p>
           </div>
         </div>
 
@@ -207,17 +207,17 @@ export default function AdminDashboardPage() {
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center text-xs pt-1">
-                      <div className="p-2 rounded-lg bg-slate-900">
-                        <div className="text-[10px] text-slate-500">Processed</div>
-                        <div className="font-bold text-slate-200">{job.recordsProcessed}</div>
+                      <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
+                        <div className="text-[10px] text-zinc-500">Processed</div>
+                        <div className="font-bold text-zinc-200 font-mono">{job.recordsProcessed}</div>
                       </div>
-                      <div className="p-2 rounded-lg bg-slate-900">
-                        <div className="text-[10px] text-slate-500">Openings</div>
-                        <div className="font-bold text-amber-400">{job.openingsFound}</div>
+                      <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
+                        <div className="text-[10px] text-zinc-500">Openings</div>
+                        <div className="font-bold text-zinc-100 font-mono">{job.openingsFound}</div>
                       </div>
-                      <div className="p-2 rounded-lg bg-slate-900">
-                        <div className="text-[10px] text-slate-500">Last Synced</div>
-                        <div className="font-bold text-slate-300">{job.lastRun}</div>
+                      <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
+                        <div className="text-[10px] text-zinc-500">Last Synced</div>
+                        <div className="font-bold text-zinc-400 font-mono">{job.lastRun}</div>
                       </div>
                     </div>
                   </div>
@@ -229,26 +229,26 @@ export default function AdminDashboardPage() {
 
         {/* Moderation Tab */}
         {activeTab === 'MODERATION' && (
-          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-            <h3 className="text-base font-bold text-white">Full Moderation Queue</h3>
+          <div className="p-6 rounded-2xl bg-[#121316] border border-[#222328] space-y-4">
+            <h3 className="text-base font-bold text-white uppercase">Full Moderation Queue</h3>
             <div className="space-y-3">
               {reports.map((rep) => (
-                <div key={rep.id} className="p-5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div key={rep.id} className="p-5 rounded-xl bg-[#090a0c] border border-zinc-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-bold text-slate-300">
+                      <span className="px-2 py-0.5 rounded-md bg-zinc-800 border border-zinc-700 text-[10px] font-mono font-bold text-zinc-300">
                         {rep.targetType}
                       </span>
                       <h4 className="font-bold text-white text-sm">{rep.targetName}</h4>
                     </div>
-                    <p className="text-xs text-slate-300">{rep.reason}</p>
-                    <p className="text-[11px] text-slate-500">Reported by {rep.reportedBy} • {rep.time}</p>
+                    <p className="text-xs text-zinc-300">{rep.reason}</p>
+                    <p className="text-[11px] text-zinc-500 font-mono">Reported by {rep.reportedBy} • {rep.time}</p>
                   </div>
                   <div className="flex gap-2">
-                    <button className="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <button className="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors">
                       Dismiss
                     </button>
-                    <button className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white shadow-sm shadow-rose-500/20">
+                    <button className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white shadow-sm transition-colors uppercase tracking-wider">
                       Resolve & Action
                     </button>
                   </div>
@@ -260,18 +260,18 @@ export default function AdminDashboardPage() {
 
         {/* Discovery Tab */}
         {activeTab === 'DISCOVERY' && (
-          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-            <h3 className="text-base font-bold text-white">Scheduled Discovery Jobs</h3>
+          <div className="p-6 rounded-2xl bg-[#121316] border border-[#222328] space-y-4">
+            <h3 className="text-base font-bold text-white uppercase">Scheduled Discovery Jobs</h3>
             <div className="space-y-3">
               {discoveryJobs.map((j) => (
-                <div key={j.id} className="p-5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div key={j.id} className="p-5 rounded-xl bg-[#090a0c] border border-zinc-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                   <div>
                     <h4 className="font-bold text-white text-sm">{j.name}</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Cadence: {j.frequency} • Last cycle: {j.lastRun}</p>
+                    <p className="text-xs text-zinc-400 mt-0.5">Cadence: {j.frequency} • Last cycle: {j.lastRun}</p>
                     <p className="text-xs text-emerald-400 mt-1">Processed {j.recordsProcessed} organizations, found {j.openingsFound} live openings</p>
                   </div>
-                  <button className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm shadow-amber-500/20">
-                    Trigger Manual Ingestion Now ⚡
+                  <button className="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-sm transition-colors uppercase tracking-wider cursor-pointer">
+                    Trigger Manual Ingestion Now
                   </button>
                 </div>
               ))}
@@ -281,18 +281,18 @@ export default function AdminDashboardPage() {
 
         {/* Audit Tab */}
         {activeTab === 'AUDIT' && (
-          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-            <h3 className="text-base font-bold text-white">Immutable Platform Audit Trail (Section 30)</h3>
+          <div className="p-6 rounded-2xl bg-[#121316] border border-[#222328] space-y-4">
+            <h3 className="text-base font-bold text-white uppercase">Immutable Platform Audit Trail (Section 30)</h3>
             <div className="space-y-2">
               {auditLogs.map((log) => (
-                <div key={log.id} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center text-xs">
+                <div key={log.id} className="p-3.5 rounded-xl bg-[#090a0c] border border-zinc-800 flex justify-between items-center text-xs">
                   <div className="space-y-0.5">
-                    <span className="font-mono text-amber-400 font-semibold">{log.action}</span>
-                    <p className="text-slate-300">{log.resource}</p>
+                    <span className="font-mono text-zinc-300 font-semibold">{log.action}</span>
+                    <p className="text-zinc-400">{log.resource}</p>
                   </div>
-                  <div className="text-right text-slate-400 text-[11px]">
+                  <div className="text-right text-zinc-400 text-[11px] font-mono">
                     <div>{log.user}</div>
-                    <div className="text-slate-500 text-[10px]">{log.time}</div>
+                    <div className="text-zinc-500 text-[10px]">{log.time}</div>
                   </div>
                 </div>
               ))}

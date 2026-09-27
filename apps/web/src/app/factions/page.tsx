@@ -101,13 +101,14 @@ export default function FactionsDirectoryPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-8">
       <div className="max-w-7xl mx-auto space-y-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-semibold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 text-xs font-mono mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               Torn API v2 Discovery Engine
             </div>
-            <h1 className="text-3xl font-black text-white">Torn Faction Directory</h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <h1 className="text-3xl font-black text-white uppercase">Torn Faction Directory</h1>
+            <p className="text-sm text-zinc-400 mt-1">
               Discovered and leader-verified factions, ranked war, reviving, and dedicated Organized Crime (OC) focuses.
             </p>
           </div>
@@ -116,7 +117,7 @@ export default function FactionsDirectoryPage() {
             <select
               value={tierFilter}
               onChange={(e) => setTierFilter(e.target.value)}
-              className="h-10 px-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+              className="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600"
             >
               <option value="ALL">All Faction Focuses</option>
               <option value="OC">Organized Crime (OC) Only</option>
@@ -127,7 +128,7 @@ export default function FactionsDirectoryPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 px-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+              className="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600"
             >
               <option value="ALL">All Statuses</option>
               <option value="OPEN">Open Positions Detected</option>
@@ -136,7 +137,7 @@ export default function FactionsDirectoryPage() {
 
             <a
               href="/"
-              className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300"
+              className="h-10 px-4 flex items-center rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors"
             >
               ← Back to Home
             </a>
@@ -147,16 +148,16 @@ export default function FactionsDirectoryPage() {
           {filtered.map((f) => (
             <div
               key={f.id}
-              className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all space-y-4"
+              className="p-6 rounded-2xl bg-[#121316] border border-[#222328] hover:border-zinc-600 transition-all space-y-4"
             >
               <div className="flex items-center justify-between">
                 <span
                   className={`px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider ${
                     f.statusType === 'verified'
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                      ? 'bg-zinc-800 text-zinc-200 border border-zinc-700'
                       : f.statusType === 'discovered'
-                      ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
-                      : 'bg-slate-800 text-slate-400 border border-slate-700'
+                      ? 'bg-zinc-900 text-zinc-400 border border-zinc-800'
+                      : 'bg-zinc-900 text-zinc-600 border border-zinc-800'
                   }`}
                 >
                   {f.status}
@@ -166,7 +167,7 @@ export default function FactionsDirectoryPage() {
 
               <div>
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  {f.name} <span className="text-amber-400 font-mono text-sm">[{f.tag}]</span>
+                  {f.name} <span className="text-zinc-400 font-mono text-sm">[{f.tag}]</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">{f.tier} • Leader: {f.leader}</p>
               </div>
@@ -174,7 +175,7 @@ export default function FactionsDirectoryPage() {
               <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-center">
                 <div>
                   <div className="text-xs text-slate-500">Respect</div>
-                  <div className="text-sm font-bold text-amber-400">{f.respect}</div>
+                  <div className="text-sm font-bold text-zinc-100">{f.respect}</div>
                 </div>
                 <div>
                   <div className="text-xs text-slate-500">Roster</div>
@@ -191,7 +192,7 @@ export default function FactionsDirectoryPage() {
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-slate-400 font-medium">OC 2.0 Focus:</span>
-                  <span className="text-amber-400 font-semibold">{f.ocExpectation}</span>
+                  <span className="text-zinc-300 font-semibold">{f.ocExpectation}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400 font-medium">War Expectation:</span>
@@ -213,7 +214,7 @@ export default function FactionsDirectoryPage() {
                   Torn Faction Page ↗
                 </a>
                 {f.vacancies > 0 && (
-                  <button className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm shadow-amber-500/20">
+                  <button className="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 hover:bg-white text-zinc-950 shadow-sm transition-colors">
                     Apply / Contact Leader
                   </button>
                 )}
